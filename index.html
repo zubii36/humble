@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Message to Otieno</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #4e73df, #ff4da6);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: white;
+        width: 420px;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        text-align: center;
+        z-index: 10;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    #letter {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.6;
+        min-height: 200px;
+        white-space: pre-line;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background: #ff4da6;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: #e60073;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: #ff4da6;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(100vh) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Message to Otieno</h2>
+    <div id="letter"></div>
+    <button onclick="startTyping()">Show Message</button>
+</div>
+
+<script>
+    const text = `Hey Otieno,
+
+I hope you're doing well. I know this might sound random since we’re not that close, but I wanted to ask for a small favor. I’m an IT student at UoE, and sometimes we attend common units together.
+
+Earlier today, I saw you with your coursemate Sandra while we were waiting for the lab session. I’d really appreciate it if you could help me connect with her or let her know I’d like to talk to her, if that’s okay.
+
+I’d be grateful for your help. Thanks in advance!`;
+
+    let index = 0;
+    let typingSpeed = 35;
+
+    function startTyping() {
+        document.getElementById("letter").innerHTML = "";
+        index = 0;
+        typeWriter();
+    }
+
+    function typeWriter() {
+        if (index < text.length) {
+            document.getElementById("letter").innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeWriter, typingSpeed);
+        }
+    }
+
+    // Create floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
